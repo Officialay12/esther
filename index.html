@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes"
+    />
+    <title>for esther · a soft apology</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: linear-gradient(145deg, #fce9f0 0%, #f8dbe8 100%);
+        font-family: "Quicksand", sans-serif;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.2rem;
+        margin: 0;
+      }
+
+      .card {
+        max-width: 500px;
+        width: 100%;
+        background: rgba(255, 245, 248, 0.7);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-radius: 48px 48px 40px 40px;
+        padding: 2rem 1.8rem 2.4rem;
+        box-shadow:
+          0 20px 40px rgba(190, 90, 120, 0.15),
+          0 6px 16px rgba(255, 200, 210, 0.3),
+          inset 0 1px 0 rgba(255, 255, 255, 0.7);
+        border: 1px solid rgba(255, 220, 230, 0.4);
+        text-align: center;
+      }
+
+      /* GATE */
+      #gate {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.8rem;
+        animation: floatIn 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.1) forwards;
+      }
+
+      .gate-icon {
+        font-size: 3.4rem;
+        color: #d45a7a;
+        opacity: 0.8;
+        margin-bottom: -0.5rem;
+        animation: pulseHeart 2.2s infinite;
+      }
+
+      @keyframes pulseHeart {
+        0% {
+          transform: scale(1);
+          opacity: 0.7;
+        }
+
+        50% {
+          transform: scale(1.12);
+          opacity: 1;
+          text-shadow: 0 0 20px #f5a3b9;
+        }
+
+        100% {
+          transform: scale(1);
+          opacity: 0.7;
+        }
+      }
+
+      @keyframes floatIn {
+        0% {
+          opacity: 0;
+          transform: translateY(20px) scale(0.96);
+        }
+
+        100% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      .gate-question {
+        font-size: 2.1rem;
+        font-weight: 600;
+        color: #4a2c36;
+        letter-spacing: -0.5px;
+        line-height: 1.3;
+        background: linear-gradient(135deg, #b34a6a, #d45a7a);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .gate-sub {
+        font-size: 1rem;
+        font-weight: 400;
+        color: #7a4d5c;
+        letter-spacing: 0.5px;
+        margin-top: -0.8rem;
+        opacity: 0.8;
+      }
+
+      .btn-group {
+        display: flex;
+        gap: 2rem;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin: 0.8rem 0 0.4rem;
+      }
+
+      .btn {
+        border: none;
+        background: rgba(255, 240, 245, 0.7);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        padding: 0.8rem 2.8rem;
+        border-radius: 60px;
+        font-family: "Quicksand", sans-serif;
+        font-weight: 600;
+        font-size: 1.3rem;
+        color: #3e2430;
+        box-shadow: 0 6px 14px rgba(180, 80, 110, 0.12);
+        transition: all 0.2s ease;
+        border: 1px solid rgba(255, 210, 220, 0.5);
+        cursor: pointer;
+        min-width: 110px;
+        letter-spacing: 0.3px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+      }
+
+      .btn-yes {
+        background: #fad3df;
+        color: #411f2b;
+        box-shadow: 0 8px 18px #e8a9be40;
+      }
+
+      .btn-yes:hover {
+        background: #fbc4d4;
+        transform: scale(1.02) translateY(-2px);
+        box-shadow: 0 12px 24px #d47a9a50;
+      }
+
+      .btn-yes:active {
+        transform: scale(0.96);
+      }
+
+      .btn-no {
+        background: #e8d5dc;
+        color: #4b3440;
+        opacity: 0.7;
+        transition: 0.2s;
+      }
+
+      .btn-no:hover {
+        opacity: 0.9;
+        background: #ddc8d0;
+        transform: scale(0.98);
+      }
+
+      /* APOLOGY */
+      #apology {
+        display: none;
+        flex-direction: column;
+        gap: 1.2rem;
+        animation: softReveal 0.8s cubic-bezier(0.2, 0.9, 0.3, 1.1) forwards;
+      }
+
+      @keyframes softReveal {
+        0% {
+          opacity: 0;
+          transform: translateY(28px) scale(0.96);
+        }
+
+        100% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      .apology-header {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin-bottom: 0.2rem;
+      }
+
+      .apology-header i {
+        font-size: 2.2rem;
+        color: #d45a7a;
+        filter: drop-shadow(0 4px 8px #f3b6cb);
+      }
+
+      .apology-title {
+        font-size: 2.2rem;
+        font-weight: 600;
+        background: linear-gradient(135deg, #9f4a66, #d45a7a);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        letter-spacing: -0.5px;
+      }
+
+      .apology-sub {
+        font-size: 1rem;
+        color: #633f4d;
+        margin-top: -0.2rem;
+        font-weight: 400;
+        opacity: 0.9;
+        border-bottom: 1px dashed #deb0c0;
+        padding-bottom: 0.8rem;
+      }
+
+      .poem-box {
+        background: rgba(255, 240, 245, 0.5);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        padding: 1.6rem 1rem;
+        border-radius: 40px;
+        border: 1px solid rgba(255, 210, 225, 0.5);
+        box-shadow: inset 0 2px 10px rgba(255, 200, 215, 0.2);
+        margin: 0.4rem 0;
+      }
+
+      .poem {
+        font-size: 1.05rem;
+        line-height: 1.8;
+        font-weight: 400;
+        color: #2f1d26;
+        letter-spacing: 0.2px;
+      }
+
+      .poem i {
+        color: #b34a6a;
+        margin: 0 4px;
+      }
+
+      .poem .highlight {
+        font-weight: 500;
+        color: #b34a6a;
+        background: linear-gradient(
+          120deg,
+          #fcdae6 0%,
+          #fcdae6 40%,
+          transparent 80%
+        );
+        padding: 0 8px;
+        border-radius: 20px;
+      }
+
+      .poem .code-icon {
+        color: #8a5a6a;
+        font-family: monospace;
+        background: rgba(180, 120, 140, 0.15);
+        padding: 2px 10px;
+        border-radius: 12px;
+        font-size: 0.95rem;
+        display: inline-block;
+        margin: 2px 0;
+      }
+
+      .irony-box {
+        background: rgba(212, 90, 122, 0.08);
+        border-radius: 30px;
+        padding: 0.8rem 1.2rem;
+        border: 1px dashed rgba(212, 90, 122, 0.2);
+        margin: 0.2rem 0;
+      }
+
+      .irony-box i {
+        color: #d45a7a;
+        margin-right: 8px;
+      }
+
+      .irony-box span {
+        font-size: 0.95rem;
+        color: #6a4050;
+        font-weight: 400;
+      }
+
+      .irony-box .highlight-irony {
+        font-weight: 600;
+        color: #b34a6a;
+      }
+
+      .flirty-line {
+        font-size: 1.2rem;
+        font-weight: 500;
+        color: #9f4a66;
+        background: rgba(255, 225, 235, 0.5);
+        padding: 0.6rem 1.2rem;
+        border-radius: 60px;
+        display: inline-block;
+        backdrop-filter: blur(4px);
+        border: 1px solid #fbc4d4;
+        margin-top: 0.2rem;
+      }
+
+      .footer-note {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        font-size: 0.9rem;
+        color: #764a5b;
+        margin-top: 0.4rem;
+        opacity: 0.8;
+        flex-wrap: wrap;
+      }
+
+      .footer-note i {
+        color: #d45a7a;
+        font-size: 1rem;
+      }
+
+      .i-am-sorry {
+        font-size: 2.4rem;
+        font-weight: 300;
+        color: #a14c66;
+        letter-spacing: -1px;
+        opacity: 0.6;
+        margin: 0.2rem 0;
+      }
+
+      .love-note {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin: 0.4rem 0;
+      }
+
+      .attention-badge {
+        background: rgba(212, 90, 122, 0.12);
+        border-radius: 30px;
+        padding: 0.3rem 1.2rem;
+        font-size: 0.85rem;
+        color: #7a4d5c;
+        border: 1px solid rgba(212, 90, 122, 0.15);
+        display: inline-block;
+      }
+
+      /* WHATSAPP BUTTON */
+      .whatsapp-section {
+        margin-top: 0.8rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .whatsapp-hint {
+        font-size: 0.85rem;
+        color: #7a4d5c;
+        opacity: 0.7;
+        font-weight: 400;
+        letter-spacing: 0.3px;
+      }
+
+      .whatsapp-hint i {
+        color: #d45a7a;
+        margin: 0 4px;
+      }
+
+      .btn-whatsapp {
+        background: linear-gradient(135deg, #25d366, #128c7e);
+        border: none;
+        padding: 0.9rem 2.5rem;
+        border-radius: 60px;
+        font-family: "Quicksand", sans-serif;
+        font-weight: 600;
+        font-size: 1.2rem;
+        color: #fff;
+        box-shadow: 0 8px 24px rgba(37, 211, 102, 0.3);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        width: 100%;
+        max-width: 320px;
+        letter-spacing: 0.5px;
+      }
+
+      .btn-whatsapp:hover {
+        transform: scale(1.03) translateY(-3px);
+        box-shadow: 0 12px 32px rgba(37, 211, 102, 0.4);
+      }
+
+      .btn-whatsapp:active {
+        transform: scale(0.96);
+      }
+
+      .btn-whatsapp i {
+        font-size: 1.5rem;
+      }
+
+      .btn-whatsapp .emoji {
+        font-style: normal;
+        font-size: 1.3rem;
+      }
+
+      .whatsapp-number {
+        font-size: 0.8rem;
+        color: #8a6272;
+        opacity: 0.6;
+        font-weight: 300;
+        letter-spacing: 0.5px;
+        margin-top: -0.2rem;
+      }
+
+      /* mobile */
+      @media (max-width: 480px) {
+        .card {
+          padding: 1.8rem 1.2rem 2rem;
+        }
+
+        .gate-question {
+          font-size: 1.9rem;
+        }
+
+        .btn {
+          font-size: 1.1rem;
+          padding: 0.7rem 1.8rem;
+          min-width: 90px;
+        }
+
+        .btn-group {
+          gap: 1.2rem;
+        }
+
+        .poem {
+          font-size: 0.98rem;
+        }
+
+        .apology-title {
+          font-size: 1.9rem;
+        }
+
+        .irony-box span {
+          font-size: 0.85rem;
+        }
+
+        .btn-whatsapp {
+          font-size: 1rem;
+          padding: 0.8rem 1.8rem;
+        }
+
+        .btn-whatsapp i {
+          font-size: 1.3rem;
+        }
+      }
+
+      @media (max-width: 380px) {
+        .btn-group {
+          flex-direction: column;
+          align-items: center;
+          gap: 1rem;
+        }
+
+        .btn {
+          width: 80%;
+        }
+      }
+
+      /* POPUP */
+      .popup-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(30, 15, 20, 0.3);
+        backdrop-filter: blur(3px);
+        -webkit-backdrop-filter: blur(3px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 999;
+        animation: fadePop 0.25s ease forwards;
+      }
+
+      @keyframes fadePop {
+        0% {
+          opacity: 0;
+        }
+
+        100% {
+          opacity: 1;
+        }
+      }
+
+      .popup-card {
+        background: rgba(255, 245, 248, 0.92);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border-radius: 48px;
+        padding: 2rem 2rem 2.2rem;
+        max-width: 340px;
+        width: 85%;
+        text-align: center;
+        box-shadow: 0 40px 60px rgba(120, 40, 70, 0.25);
+        border: 1px solid rgba(255, 220, 230, 0.5);
+        animation: popIn 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+      }
+
+      @keyframes popIn {
+        0% {
+          transform: scale(0.8);
+          opacity: 0;
+        }
+
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      .popup-card i {
+        font-size: 2.6rem;
+        color: #d45a7a;
+        margin-bottom: 0.5rem;
+      }
+
+      .popup-card h3 {
+        color: #3e2430;
+        font-weight: 600;
+        font-size: 1.6rem;
+        letter-spacing: -0.3px;
+      }
+
+      .popup-card p {
+        color: #5b3c49;
+        font-size: 1rem;
+        margin: 0.6rem 0 1.2rem;
+      }
+
+      .popup-btn {
+        background: #fad3df;
+        border: none;
+        padding: 0.6rem 2.2rem;
+        border-radius: 60px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #2f1a24;
+        box-shadow: 0 6px 16px #e0a0b8;
+        cursor: pointer;
+        transition: 0.15s;
+        border: 1px solid #fbc4d4;
+      }
+
+      .popup-btn:hover {
+        background: #f7c0d2;
+        transform: scale(1.02);
+      }
+
+      .popup-btn:active {
+        transform: scale(0.94);
+      }
+
+      .hidden {
+        display: none;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="card" id="mainCard">
+      <!-- GATE -->
+      <div id="gate">
+        <div class="gate-icon"><i class="fas fa-heart"></i></div>
+        <div class="gate-question">esther, do you love me?</div>
+        <div class="gate-sub"></div>
+        <div class="btn-group">
+          <button class="btn btn-yes" id="yesBtn">
+            <i class="fas fa-check-circle" style="font-size: 1.2rem"></i> yes
+          </button>
+          <button class="btn btn-no" id="noBtn">
+            <i class="fas fa-times-circle" style="font-size: 1.2rem"></i> no
+          </button>
+        </div>
+        <div
+          style="
+            margin-top: 0.8rem;
+            font-size: 0.85rem;
+            color: #8f6272;
+            opacity: 0.6;
+            letter-spacing: 0.3px;
+          "
+        >
+          <i class="fas fa-arrow-right"></i> only one way through
+        </div>
+      </div>
+
+      <!-- APOLOGY -->
+      <div id="apology">
+        <div class="apology-header">
+          <i class="fas fa-heartbeat"></i>
+          <span class="apology-title">for you, esther</span>
+          <i class="fas fa-heartbeat"></i>
+        </div>
+        <div class="apology-sub">
+          <i class="fas fa-feather-alt"></i> a note from your boyfriend
+        </div>
+
+        <div class="poem-box">
+          <div class="poem">
+            <i class="fas fa-quote-left" style="opacity: 0.5"></i>
+            i got lost in the <span class="highlight">code</span>,<br />
+            in lines and logic, hour after hour.<br />
+            while you were waiting <br />
+            <span class="highlight">i see that now.</span><br /><br />
+            you craved my <span class="highlight">time</span>, and attention<br />
+            and i gave you silence wrapped in
+            <span class="code-icon">&lt;code&gt;</span>.<br />
+            i'm sorry i made you feel
+            <span class="highlight">less</span> than.<br /><br />
+            <span style="font-weight: 400"
+              >you are not my distraction.<br />
+              you are my <span class="highlight">reason</span>.</span
+            >
+            <i class="fas fa-quote-right" style="opacity: 0.5"></i>
+          </div>
+        </div>
+
+        <!-- THE IRONY JOKE -->
+        <div class="irony-box">
+          <i class="fas fa-laugh-squint"></i>
+          <span>
+            lol i coded an entire website to apologize for coding too much?<br />
+            <span class="highlight-irony">the irony😂</span>
+          </span>
+        </div>
+
+        <div class="attention-badge">
+          <i class="fas fa-clock" style="margin-right: 6px"></i> i'm putting the
+          screen down now
+        </div>
+
+        <div class="flirty-line">
+          <i class="fas fa-kiss-wink-heart"></i> you have my full attention,
+          pretty
+        </div>
+
+        <div class="love-note">
+          <span style="font-weight: 400; color: #673f50"
+            >i love you, esther.</span
+          >
+          <i class="fas fa-heart" style="color: #d45a7a"></i>
+        </div>
+
+        <div class="i-am-sorry">
+          <i class="fas fa-hand-peace"></i> i'm so sorry
+          <i class="fas fa-hand-peace"></i>
+        </div>
+
+        <!-- WHATSAPP SECTION -->
+        <div class="whatsapp-section">
+          <div class="whatsapp-hint">
+            <i class="fas fa-phone-volume"></i>
+            now text me <i class="fas fa-arrow-right"></i>
+          </div>
+          <a
+            href="https://wa.me/2349159180375"
+            target="_blank"
+            class="btn-whatsapp"
+            id="whatsappBtn"
+          >
+            <i class="fab fa-whatsapp"></i>
+            <span>text me <span class="emoji">😏</span></span>
+            <i
+              class="fas fa-arrow-right"
+              style="font-size: 1rem; opacity: 0.7"
+            ></i>
+          </a>
+        </div>
+
+        <div class="footer-note">
+          <i class="fas fa-moon"></i>
+          <i class="fas fa-star"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- popup container -->
+    <div id="popupContainer" class="hidden"></div>
+
+    <script>
+      (function () {
+        const gate = document.getElementById("gate");
+        const apology = document.getElementById("apology");
+        const yesBtn = document.getElementById("yesBtn");
+        const noBtn = document.getElementById("noBtn");
+        const popupContainer = document.getElementById("popupContainer");
+
+        let noClickCount = 0;
+        let yesClicked = false;
+        let popupActive = false;
+
+        const noMessages = [
+          { title: "oh, you.", sub: "nice try. but no means yes here. 😏" },
+          { title: "really?", sub: "you know you want to say yes. try again." },
+          { title: "esther...", sub: "don't break my heart. one more chance?" },
+        ];
+
+        function showPopup(
+          message,
+          subMessage = "",
+          icon = "fa-heart",
+          isNoPopup = false,
+        ) {
+          popupActive = true;
+          popupContainer.innerHTML = `
+          <div class="popup-overlay" id="popupOverlay">
+            <div class="popup-card">
+              <i class="fas ${icon}"></i>
+              <h3>${message}</h3>
+              ${subMessage ? `<p>${subMessage}</p>` : ""}
+              <button class="popup-btn" id="popupCloseBtn">${isNoPopup ? "fine, i'll try again" : "okay, i get it"} <i class="fas fa-arrow-right"></i></button>
+            </div>
+          </div>
+        `;
+          popupContainer.classList.remove("hidden");
+
+          const closeBtn = document.getElementById("popupCloseBtn");
+          const overlay = document.getElementById("popupOverlay");
+
+          function closePopup() {
+            popupContainer.classList.add("hidden");
+            popupContainer.innerHTML = "";
+            popupActive = false;
+
+            // If it was a "no" popup and we've reached 3 attempts, reveal apology
+            if (isNoPopup && noClickCount >= 3) {
+              revealApology();
+            }
+            // If it was a "yes" popup, reveal apology
+            if (!isNoPopup && yesClicked) {
+              revealApology();
+            }
+          }
+
+          closeBtn.addEventListener("click", closePopup);
+          overlay.addEventListener("click", function (e) {
+            if (e.target === overlay) closePopup();
+          });
+        }
+
+        function revealApology() {
+          gate.style.display = "none";
+          apology.style.display = "flex";
+          apology.style.animation = "none";
+          apology.offsetHeight;
+          apology.style.animation =
+            "softReveal 0.8s cubic-bezier(0.2, 0.9, 0.3, 1.1) forwards";
+        }
+
+        function handleYes() {
+          if (popupActive) return;
+          if (!yesClicked) {
+            yesClicked = true;
+            showPopup("Babyy", "i knew it hehehe", "fa-question-circle", false);
+          }
+        }
+
+        function handleNo() {
+          if (popupActive) return;
+
+          noClickCount++;
+
+          if (noClickCount <= 3) {
+            const msg = noMessages[noClickCount - 1];
+            showPopup(msg.title, msg.sub, "fa-grin-hearts", true);
+          }
+
+          // If we've reached 3 no's, the popup will trigger reveal on close
+          if (noClickCount >= 3) {
+            // The popup will handle revealing on close
+          }
+        }
+
+        yesBtn.addEventListener("click", handleYes);
+        noBtn.addEventListener("click", handleNo);
+
+        // Optional: WhatsApp button click tracking (just for fun)
+        const whatsappBtn = document.getElementById("whatsappBtn");
+        if (whatsappBtn) {
+          whatsappBtn.addEventListener("click", function () {
+            // subtle playful touch - no need to do anything else
+            console.log("💚 Esther clicked the WhatsApp button!");
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
